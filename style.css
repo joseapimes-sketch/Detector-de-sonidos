@@ -1,0 +1,204 @@
+/* CSS Design llamativo y moderno temático */
+body {
+    margin: 0;
+    padding: 0;
+    /* Degradado púrpura oscuro y negro para un ambiente siniestro */
+    background: radial-gradient(circle at 50% 20%, #1c0a2e 0%, #030105 100%);
+    color: #e0e0e0;
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#ui-container {
+    text-align: center;
+    padding: 30px;
+    background: rgba(20, 10, 30, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    margin: 30px 20px 20px 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), inset 0 0 20px rgba(180, 20, 20, 0.15);
+    border: 1px solid rgba(220, 20, 40, 0.3);
+    max-width: 650px;
+    width: 90%;
+    z-index: 10;
+}
+
+h1 {
+    color: #ff2a2a;
+    margin-top: 0;
+    font-family: 'Creepster', cursive; 
+    font-size: 4rem;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.6), 4px 4px 5px #000;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #a388b3;
+    font-size: 1.15rem;
+    margin-bottom: 25px;
+    font-style: italic;
+}
+
+/* Controls */
+.controls {
+    margin-bottom: 25px;
+}
+
+button {
+    background: linear-gradient(135deg, #6b0f0f, #330000);
+    color: #ffdacc;
+    border: 1px solid #ff3333;
+    padding: 14px 30px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #cc1111, #800000);
+    box-shadow: 0 0 25px rgba(255, 30, 30, 0.7);
+    transform: translateY(-3px) scale(1.02);
+    color: #fff;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+/* Status Panel */
+.status-panel {
+    background: rgba(5, 2, 10, 0.7);
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border: 1px solid rgba(80, 30, 100, 0.5);
+    box-shadow: inset 0 0 15px rgba(0,0,0,1);
+}
+
+#mic-status {
+    font-size: 1.05rem;
+    color: #bbb;
+}
+
+.status-badge {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status-badge.error {
+    background: rgba(255, 0, 0, 0.2);
+    color: #ff5555;
+}
+
+.status-badge.success {
+    background: rgba(0, 255, 0, 0.2);
+    color: #55ff55;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.4);
+}
+
+#prediction {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #ffcc00; 
+    text-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+    margin: 10px 0;
+}
+
+.confidence-bar-container {
+    height: 14px;
+    background-color: #111;
+    border-radius: 7px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #333;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.8);
+}
+
+#confidence-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff3333, #ffcc00);
+    transition: width 0.15s ease-out;
+    box-shadow: 0 0 15px #ff6666;
+}
+
+#debug-classes {
+    font-family: monospace;
+    font-size: 0.95rem;
+    color: #888;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-top: 10px;
+}
+
+#instructions {
+    border-top: 1px solid rgba(150, 50, 255, 0.2);
+    padding-top: 20px;
+    margin-top: 10px;
+    font-size: 1rem;
+    text-align: left;
+}
+
+#instructions strong {
+    color: #ff6666;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+#instructions ul {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 15px auto;
+    max-width: 450px;
+}
+
+#instructions li {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border-left: 3px solid #ff3333;
+}
+
+.highlight {
+    color: #ffbbbb;
+    font-weight: bold;
+}
+
+/* Canvas integration */
+#canvas-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+#canvas-container canvas {
+    max-width: 100%;
+    height: auto;
+    border: 4px solid #110517;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,1), 0 0 40px rgba(150, 20, 200, 0.2);
+}

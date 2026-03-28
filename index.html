@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espectro del Terror Interactivo</title>
+    <!-- Fuentes para diseño llamativo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- p5.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.js"></script>
+    
+    <!-- TensorFlow.js and Teachable Machine Audio Extension -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/speech-commands@0.4.0/dist/speech-commands.min.js"></script>
+
+</head>
+<body>
+    <div id="ui-container">
+        <h1>Castillo de las Sombras</h1>
+        <p class="subtitle">Despierta el terror con tu voz</p>
+        
+        <div class="controls">
+            <button id="mic-btn">Invocar Micrófono</button>
+        </div>
+
+        <div class="status-panel">
+            <div id="mic-status">Micrófono: <span class="status-badge error">Inactivo</span></div>
+            <div id="prediction">Hechizo detectado: <span>Ninguno</span></div>
+            <div class="confidence-bar-container">
+                <div id="confidence-bar"></div>
+            </div>
+            
+            <div id="debug-classes">
+                <p>Las fuerzas ocultas aparecerán aquí.</p>
+            </div>
+            
+            <div id="instructions">
+                <strong>Opciones Disponibles:</strong>
+                <ul>
+                    <li><span class="highlight">Prender:</span> Ilumina el castillo maldito</li>
+                    <li><span class="highlight">Apagar:</span> Sumérgelo en la oscuridad total</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div id="canvas-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
